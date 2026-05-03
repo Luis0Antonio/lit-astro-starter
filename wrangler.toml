@@ -11,11 +11,8 @@
 # and change compatibility_flags accordingly. This starter is fully static.
 
 name = "lit-astro-starter"
+pages_build_output_dir = "./dist"
 compatibility_date = "2024-09-23"
-
-[site]
-# Static output from `astro build`
-bucket = "./dist"
 
 # ── Environment variables ──────────────────────────────────────────────────
 # Define per-environment vars here. Secrets go in `wrangler secret put`.
