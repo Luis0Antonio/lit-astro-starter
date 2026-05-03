@@ -1,0 +1,239 @@
+---
+/**
+ * index.astro — Landing page demo for the Lit Astro Starter.
+ *
+ * This page demonstrates all reusable components using realistic Spanish copy
+ * for a fictional Peruvian accounting/consulting firm ("Contadores Perú").
+ *
+ * When forking for a client:
+ *  1. Replace all string props below with the approved copy from Copywriter.
+ *  2. Replace the Tally form ID with the client's real form ID.
+ *  3. Update CSS variables in src/styles/global.css to match DESIGN.md.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import TallyForm from '../components/TallyForm.astro';
+import Footer from '../components/Footer.astro';
+
+// ── NAV ──────────────────────────────────────────────────────────────────────
+const navLinks = [
+  { label: 'Servicios',  href: '#servicios'  },
+  { label: 'Nosotros',   href: '#nosotros'   },
+  { label: 'Contacto',   href: '#contacto'   },
+];
+
+// ── SERVICES ─────────────────────────────────────────────────────────────────
+const serviceItems = [
+  {
+    icon: '📊',
+    title: 'Contabilidad empresarial',
+    description:
+      'Llevamos tu contabilidad al día con reportes mensuales, balance general y estados de resultados conforme a la normativa SUNAT.',
+  },
+  {
+    icon: '🧾',
+    title: 'Facturación electrónica',
+    description:
+      'Emitimos y gestionamos tus facturas y boletas electrónicas directamente integradas con SUNAT para evitar multas y retrasos.',
+  },
+  {
+    icon: '📋',
+    title: 'Declaración de impuestos',
+    description:
+      'Presentamos tus declaraciones mensuales y anuales con máxima precisión, optimizando tu carga tributaria dentro de la ley.',
+  },
+  {
+    icon: '💼',
+    title: 'Planillas y RRHH',
+    description:
+      'Gestionamos planillas, boletas de pago, gratificaciones y CTS para que cumplas con la legislación laboral peruana.',
+  },
+  {
+    icon: '🔍',
+    title: 'Auditoría interna',
+    description:
+      'Revisamos tus procesos financieros para identificar riesgos, mejorar controles y prepararte ante cualquier fiscalización.',
+  },
+  {
+    icon: '🚀',
+    title: 'Asesoría financiera',
+    description:
+      'Te orientamos para tomar decisiones estratégicas: inversiones, financiamiento, expansión y planeación a largo plazo.',
+  },
+];
+---
+
+<Layout
+  title="Contadores Perú – Servicios contables y tributarios"
+  description="Firma contable en Lima. Facturación electrónica, declaración de impuestos, planillas y asesoría financiera para empresas peruanas."
+>
+  <!-- Navigation -->
+  <Navbar
+    brandName="Contadores Perú"
+    links={navLinks}
+    ctaLabel="Solicitar consulta"
+    ctaHref="#contacto"
+  />
+
+  <!-- Hero -->
+  <Hero
+    headline="Tu contabilidad en orden, tu negocio en crecimiento"
+    subheadline="Somos especialistas en contabilidad, tributación y asesoría financiera para empresas peruanas. Más de 10 años de experiencia respaldando PYMES en Lima."
+    ctaLabel="Solicitar consulta gratis"
+    ctaHref="#contacto"
+    secondaryLabel="Ver servicios"
+    secondaryHref="#servicios"
+    badge="✓ Más de 300 empresas confían en nosotros"
+  />
+
+  <!-- Services / Features -->
+  <Services
+    eyebrow="Lo que hacemos"
+    heading="Servicios contables a medida para tu empresa"
+    subheading="Nos encargamos de toda tu gestión financiera para que tú puedas enfocarte en hacer crecer tu negocio."
+    items={serviceItems}
+    altBackground={true}
+  />
+
+  <!-- About / Social proof section (inline HTML — no component needed for static copy) -->
+  <section class="section" id="nosotros" style="background: var(--color-surface);">
+    <div class="container nosotros-grid">
+      <div class="nosotros-copy">
+        <p class="eyebrow-pill">Sobre nosotros</p>
+        <h2 class="nosotros-heading">Contadores certificados con enfoque en resultados</h2>
+        <p class="nosotros-body">
+          Somos un equipo de contadores públicos colegiados con más de 10 años de experiencia
+          trabajando con PYMES en Lima y provincias. Nos actualizamos constantemente en normativa
+          SUNAT y legislación laboral peruana para darte siempre el mejor consejo.
+        </p>
+        <ul class="nosotros-stats" role="list">
+          <li><strong>+300</strong> empresas asesoradas</li>
+          <li><strong>10+</strong> años de experiencia</li>
+          <li><strong>100%</strong> de cumplimiento tributario</li>
+        </ul>
+      </div>
+      <div class="nosotros-img-wrap">
+        <!-- Replace with client photo — use a real image, never a placeholder -->
+        <div class="nosotros-placeholder" aria-hidden="true">
+          <span>📸 Foto del equipo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Tally form -->
+  <TallyForm
+    formId="REEMPLAZAR_CON_ID_DE_TALLY"
+    mode="inline"
+    heading="¿Listo para ordenar tu contabilidad?"
+    subheading="Completa el formulario y un contador te contactará en menos de 24 horas."
+  />
+
+  <!-- Footer -->
+  <Footer
+    brandName="Contadores Perú"
+    tagline="Contabilidad, tributación y finanzas para empresas peruanas."
+    links={[
+      { label: 'Privacidad',   href: '/privacidad' },
+      { label: 'Términos',     href: '/terminos'   },
+      { label: 'Contacto',     href: '#contacto'   },
+    ]}
+    country="PE"
+  />
+</Layout>
+
+<style>
+  /* Nosotros / About section styles */
+  .eyebrow-pill {
+    display: inline-block;
+    background: var(--color-brand-light);
+    color: var(--color-brand);
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .nosotros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .nosotros-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nosotros-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .nosotros-body {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .nosotros-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .nosotros-stats li {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+  .nosotros-stats strong {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-brand);
+    line-height: 1;
+  }
+
+  .nosotros-img-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .nosotros-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--color-brand-light);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--color-brand);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border: 2px dashed var(--color-brand);
+  }
+
+  /* Stack on mobile */
+  @media (max-width: 767px) {
+    .nosotros-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .nosotros-img-wrap { order: -1; }
+  }
+</style>

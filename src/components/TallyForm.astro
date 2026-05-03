@@ -1,0 +1,174 @@
+---
+/**
+ * TallyForm.astro — Tally.so form embed.
+ *
+ * Uses an <iframe> embed (standard Tally method) OR the Tally popup script
+ * depending on the `mode` prop. The form ID comes from the client's Tally
+ * workspace — replace TALLY_FORM_ID in the page that uses this component.
+ *
+ * Astro island isolation: this component ships zero JS of its own.
+ * Tally's own embed script is loaded lazily via IntersectionObserver so it
+ * does not block LCP.
+ */
+interface Props {
+  /** Tally form ID (the alphanumeric code in your Tally share URL). */
+  formId: string;
+  /**
+   * 'inline'  — embed the form directly on the page (default).
+   * 'popup'   — show a CTA button that opens the form in a Tally popup.
+   */
+  mode?: 'inline' | 'popup';
+  /** Background colour for the inline iframe container */
+  background?: string;
+  /** Label for the popup trigger button (mode='popup' only) */
+  popupLabel?: string;
+  /** Section heading */
+  heading?: string;
+  /** Section subheading */
+  subheading?: string;
+}
+
+const {
+  formId,
+  mode = 'inline',
+  background = 'transparent',
+  popupLabel = 'Solicitar información',
+  heading,
+  subheading,
+} = Astro.props;
+
+const tallyEmbedSrc = `https://tally.so/embed/${formId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+const sectionId = `contacto-${formId}`;
+---
+
+<section class="tally-section section" id="contacto">
+  <div class="container">
+    {(heading || subheading) && (
+      <header class="tally-header">
+        {heading   && <h2 class="tally-heading">{heading}</h2>}
+        {subheading && <p  class="tally-sub">{subheading}</p>}
+      </header>
+    )}
+
+    {mode === 'inline' ? (
+      <!-- Inline iframe embed -->
+      <div
+        class="tally-frame-wrap"
+        style={`background: ${background};`}
+        data-tally-form-id={formId}
+      >
+        <iframe
+          id={sectionId}
+          data-tally-src={tallyEmbedSrc}
+          loading="lazy"
+          width="100%"
+          height="380"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Formulario de contacto"
+          style="min-height: 380px;"
+        ></iframe>
+      </div>
+    ) : (
+      <!-- Popup mode: Tally popup button -->
+      <div class="tally-popup-wrap">
+        <button
+          type="button"
+          class="btn-primary"
+          data-tally-open={formId}
+          data-tally-layout="modal"
+          data-tally-width="560"
+          data-tally-emoji-text="👋"
+          data-tally-emoji-animation="wave"
+        >
+          {popupLabel}
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+<!-- Tally embed loader — deferred so it does not block LCP -->
+<script>
+  // Lazy-load the Tally embed script only when the section enters the viewport.
+  (function () {
+    const observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          obs.disconnect();
+
+          // Replace data-tally-src with src to trigger the iframe
+          document
+            .querySelectorAll<HTMLIFrameElement>('[data-tally-src]')
+            .forEach(function (iframe) {
+              const src = iframe.getAttribute('data-tally-src');
+              if (src) iframe.src = src;
+            });
+
+          // Load the Tally popup/embed SDK
+          if (typeof (window as any).Tally === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://tally.so/widgets/embed.js';
+            script.async = true;
+            document.head.appendChild(script);
+          }
+        });
+      },
+      { rootMargin: '200px' }
+    );
+
+    const section = document.getElementById('contacto');
+    if (section) observer.observe(section);
+  })();
+</script>
+
+<style>
+  .tally-section {
+    background-color: var(--color-surface-alt);
+  }
+
+  .tally-header {
+    text-align: center;
+    max-width: 52ch;
+    margin-inline: auto;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tally-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .tally-sub {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin: 0;
+  }
+
+  .tally-frame-wrap {
+    max-width: 48rem;
+    margin-inline: auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+    background: var(--color-surface);
+  }
+
+  .tally-popup-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Ensure form is fully visible on 375 px */
+  @media (max-width: 400px) {
+    .tally-frame-wrap { padding: 1rem; }
+  }
+</style>

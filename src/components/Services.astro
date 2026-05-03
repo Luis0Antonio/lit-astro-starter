@@ -1,0 +1,161 @@
+---
+/**
+ * Services.astro — Services / Features grid section.
+ *
+ * Accepts a flat array of service items so copy always comes from the
+ * parent page (DESIGN.md / CMS). Each item renders as a card.
+ */
+interface ServiceItem {
+  /** SVG icon markup rendered inline (keep < 256 bytes) or an emoji fallback. */
+  icon: string;
+  /** Card heading */
+  title: string;
+  /** 1-2 sentence description */
+  description: string;
+}
+
+interface Props {
+  /** Section eyebrow (small text above the heading) */
+  eyebrow?: string;
+  /** Section heading (H2) */
+  heading: string;
+  /** Optional paragraph below the heading */
+  subheading?: string;
+  /** Array of service cards (3–6 recommended) */
+  items: ServiceItem[];
+  /** Toggle alternate background for contrast */
+  altBackground?: boolean;
+}
+
+const {
+  eyebrow,
+  heading,
+  subheading,
+  items,
+  altBackground = false,
+} = Astro.props;
+---
+
+<section
+  class:list={['services-section section', { 'services--alt': altBackground }]}
+  id="servicios"
+>
+  <div class="container">
+    <!-- Section header -->
+    <header class="services-header">
+      {eyebrow && <p class="services-eyebrow">{eyebrow}</p>}
+      <h2 class="services-heading">{heading}</h2>
+      {subheading && <p class="services-subheading">{subheading}</p>}
+    </header>
+
+    <!-- Cards grid -->
+    <ul class="services-grid" role="list">
+      {items.map((item) => (
+        <li class="service-card">
+          <div class="service-icon" aria-hidden="true" set:html={item.icon} />
+          <h3 class="service-title">{item.title}</h3>
+          <p class="service-desc">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    background-color: var(--color-surface);
+  }
+  .services--alt {
+    background-color: var(--color-surface-alt);
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 52ch;
+    margin-inline: auto;
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .services-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    margin: 0;
+  }
+
+  .services-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .services-subheading {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    margin: 0;
+  }
+
+  /* Auto-fit grid — at 375 px this becomes a single column */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .service-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .service-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .service-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-brand-light);
+    border-radius: var(--radius-md);
+    font-size: 1.5rem;
+    color: var(--color-brand);
+  }
+  /* Scale SVG icons inside the icon wrapper */
+  .service-icon :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+  }
+
+  .service-title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .service-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+</style>

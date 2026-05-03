@@ -1,0 +1,136 @@
+---
+/**
+ * Hero.astro — Full-width hero section.
+ *
+ * All props are required so copy always comes from the caller (DESIGN.md / CMS).
+ * Never hard-code visible text inside this component.
+ */
+interface Props {
+  /** Main headline (H1). Keep under ~60 chars for mobile. */
+  headline: string;
+  /** Supporting subheadline shown under H1. */
+  subheadline: string;
+  /** Label on the primary CTA button. */
+  ctaLabel: string;
+  /** href for the primary CTA (e.g. '#contacto' or a URL). */
+  ctaHref: string;
+  /** Optional secondary CTA label. Omit to hide the second button. */
+  secondaryLabel?: string;
+  /** href for the secondary CTA. Required when secondaryLabel is set. */
+  secondaryHref?: string;
+  /** Optional src for a hero image or illustration shown on desktop. */
+  imageSrc?: string;
+  /** Alt text for hero image (required when imageSrc is set). */
+  imageAlt?: string;
+  /** Optional trust badge / social-proof text shown below the CTAs. */
+  badge?: string;
+}
+
+const {
+  headline,
+  subheadline,
+  ctaLabel,
+  ctaHref,
+  secondaryLabel,
+  secondaryHref,
+  imageSrc,
+  imageAlt = '',
+  badge,
+} = Astro.props;
+---
+
+<section
+  class="hero-section"
+  style="background: linear-gradient(135deg, var(--color-brand-light) 0%, var(--color-surface) 60%);"
+>
+  <div class="container hero-inner">
+    <!-- Copy column -->
+    <div class="hero-copy">
+      <h1 class="hero-headline">{headline}</h1>
+      <p class="hero-sub">{subheadline}</p>
+
+      <div class="hero-actions">
+        <a href={ctaHref} class="btn-primary">{ctaLabel}</a>
+        {secondaryLabel && secondaryHref && (
+          <a href={secondaryHref} class="btn-secondary">{secondaryLabel}</a>
+        )}
+      </div>
+
+      {badge && (
+        <p class="hero-badge">{badge}</p>
+      )}
+    </div>
+
+    <!-- Optional illustration -->
+    {imageSrc && (
+      <div class="hero-image-wrap">
+        <img src={imageSrc} alt={imageAlt} class="hero-image" loading="eager" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding-block: calc(var(--section-py) * 1.4) var(--section-py);
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-copy {
+    flex: 1 1 min(100%, 36rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .hero-headline {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.1;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--color-text-muted);
+    max-width: 38ch;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .hero-image-wrap {
+    flex: 1 1 18rem;
+    max-width: 32rem;
+  }
+
+  .hero-image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Mobile – stack vertically at ≤375px */
+  @media (max-width: 639px) {
+    .hero-inner  { flex-direction: column; }
+    .hero-image-wrap { width: 100%; max-width: 100%; }
+  }
+</style>

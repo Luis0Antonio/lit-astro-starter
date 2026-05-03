@@ -1,0 +1,30 @@
+# wrangler.toml — Cloudflare Pages configuration for Lit Astro Starter
+#
+# This file is used by `wrangler pages deploy` for manual deployments.
+# When deploying via the Cloudflare dashboard (Git integration), the build
+# settings below mirror what you enter in the UI:
+#   Framework preset : Astro
+#   Build command    : npm run build
+#   Output directory : dist
+#
+# For SSR (server-side rendering) add the @astrojs/cloudflare adapter
+# and change compatibility_flags accordingly. This starter is fully static.
+
+name = "lit-astro-starter"
+compatibility_date = "2024-09-23"
+
+[site]
+# Static output from `astro build`
+bucket = "./dist"
+
+# ── Environment variables ──────────────────────────────────────────────────
+# Define per-environment vars here. Secrets go in `wrangler secret put`.
+[vars]
+SITE_NAME = "Lit Starter"
+
+# ── Production environment override ───────────────────────────────────────
+[env.production]
+name = "lit-astro-starter"
+
+[env.production.vars]
+SITE_NAME = "Contadores Perú"   # replace with client name when forking

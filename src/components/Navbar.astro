@@ -1,0 +1,166 @@
+---
+/**
+ * Navbar.astro — Responsive sticky navigation bar.
+ * All visible text (brand name, link labels) comes from props.
+ */
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandName: string;
+  links: NavLink[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  brandName,
+  links,
+  ctaLabel,
+  ctaHref = '#contacto',
+} = Astro.props;
+---
+
+<header class="navbar" role="banner">
+  <nav class="container navbar-inner" aria-label="Navegación principal">
+    <!-- Brand -->
+    <a href="/" class="navbar-brand" aria-label={`Inicio – ${brandName}`}>
+      {brandName}
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="navbar-links" role="list">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="navbar-link">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Desktop CTA -->
+    {ctaLabel && (
+      <a href={ctaHref} class="btn-primary navbar-cta">{ctaLabel}</a>
+    )}
+
+    <!-- Mobile hamburger (pure CSS) -->
+    <input type="checkbox" id="mobile-menu-toggle" class="mobile-toggle-input" aria-hidden="true" />
+    <label for="mobile-menu-toggle" class="mobile-toggle-btn" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-menu">
+      <ul role="list">
+        {links.map((link) => (
+          <li><a href={link.href} class="navbar-link">{link.label}</a></li>
+        ))}
+        {ctaLabel && (
+          <li><a href={ctaHref} class="btn-primary">{ctaLabel}</a></li>
+        )}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    height: 4rem;
+    gap: 1.5rem;
+  }
+
+  .navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-brand);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .navbar-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.25rem;
+    flex: 1;
+  }
+
+  .navbar-link {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .navbar-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-alt);
+  }
+
+  .navbar-cta { margin-left: auto; }
+
+  /* Mobile hamburger */
+  .mobile-toggle-input { display: none; }
+  .mobile-toggle-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  .mobile-toggle-btn span {
+    display: block;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem var(--section-px);
+  }
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Show on mobile */
+  @media (max-width: 767px) {
+    .navbar-links,
+    .navbar-cta { display: none; }
+    .mobile-toggle-btn { display: flex; }
+    .mobile-toggle-input:checked ~ .mobile-menu { display: block; }
+  }
+</style>

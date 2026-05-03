@@ -1,0 +1,122 @@
+/* ==========================================================
+   Lit Agency – Global Styles
+   CSS variables loaded here drive DESIGN.md-based theming.
+   Fork this file per client and update the :root block.
+   ========================================================== */
+@import "tailwindcss";
+
+/* ----------------------------------------------------------
+   DESIGN.md THEME TOKENS
+   These CSS variables are the single source of truth for
+   each client's brand. Update them when you fork the template.
+   ---------------------------------------------------------- */
+:root {
+  /* Brand colours */
+  --color-brand:        #1A56DB;
+  --color-brand-dark:   #1245B0;
+  --color-brand-light:  #EBF2FF;
+  --color-surface:      #FFFFFF;
+  --color-surface-alt:  #F8FAFC;
+  --color-text:         #0F172A;
+  --color-text-muted:   #64748B;
+  --color-border:       #E2E8F0;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Spacing / layout */
+  --section-py:    5rem;
+  --section-px:    1.5rem;
+  --container-max: 72rem;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+}
+
+/* ----------------------------------------------------------
+   BASE
+   ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  line-height: 1.6;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+
+/* ----------------------------------------------------------
+   LAYOUT UTILITIES
+   ---------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--section-px);
+}
+
+.section { padding-block: var(--section-py); }
+
+/* ----------------------------------------------------------
+   BUTTON TOKENS
+   ---------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-brand);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { background-color: var(--color-brand-dark); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-brand);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  border: 2px solid var(--color-brand);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-secondary:hover { background-color: var(--color-brand-light); }
+
+/* ----------------------------------------------------------
+   RESPONSIVE PADDING SCALE
+   ---------------------------------------------------------- */
+@media (min-width: 768px)  { :root { --section-px: 2rem; } }
+@media (min-width: 1024px) { :root { --section-px: 3rem; } }

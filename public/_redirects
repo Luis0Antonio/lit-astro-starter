@@ -1,0 +1,6 @@
+# Cloudflare Pages _redirects
+# Add client-specific redirects here.
+# Format: /old-path /new-path [status-code]
+# Example:
+# /home          /         301
+# /contactenos   /contacto 301
